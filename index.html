@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruments Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213d;
+    --quiet:#7d8aa0;       /* outlines of parts that do not vibrate */
+    --fill:#e8edf4;        /* body of parts that do not vibrate */
+    --fill-2:#d5dde8;      /* shaded side */
+    --dark:#3a4660;        /* fingerboard, tailpiece, keys */
+    --board:#eef3f8;
+    --white:#ffffff;
+    --wind:#2a7de1;
+    --strings:#c97c05;
+    --perc:#d7263d;
+    --elec:#7b2cbf;
+    --display:"Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --text:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+    --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--board);color:var(--ink);font:400 1.0625rem/1.5 var(--text)}
+  ::selection{background:var(--ink);color:#fff}
+
+  .top{max-width:68rem;margin:0 auto;padding:2rem 1.25rem .5rem}
+  .top h1{font:800 clamp(2.2rem,7vw,3.4rem)/1 var(--display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+  .top p{margin:.6rem 0 0;max-width:34rem}
+  .legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.95rem}
+  .legend li{display:flex;align-items:center;gap:.45rem}
+  .legend i{width:.85rem;height:.85rem;border-radius:50%;background:var(--c)}
+
+  .lab{max-width:68rem;margin:0 auto;padding:1rem 1.25rem 3rem;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+
+  .inst{--fam:var(--wind);background:var(--white);border-radius:22px;overflow:hidden;
+        border:2px solid color-mix(in srgb,var(--fam) 26%,transparent);
+        box-shadow:0 10px 24px -14px rgba(20,33,61,.28);display:flex;flex-direction:column}
+  .inst[data-family="strings"]{--fam:var(--strings)}
+  .inst[data-family="perc"]{--fam:var(--perc)}
+  .inst[data-family="elec"]{--fam:var(--elec)}
+
+  .stage{padding:1.1rem .75rem .1rem;background:linear-gradient(color-mix(in srgb,var(--fam) 6%,#fff),#fff 70%)}
+  .stage svg{display:block;width:100%;height:auto;overflow:visible}
+
+  .body{padding:.4rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.7rem}
+  .path{margin:0;font-size:.95rem;color:var(--fam);font-weight:700}
+  .path span{color:var(--ink);font-weight:400}
+  .titlerow{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .body h2{margin:0;font:800 1.9rem/1 var(--display);letter-spacing:-.02em}
+
+  .play{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:var(--fam);color:#fff;cursor:pointer;
+        display:grid;place-items:center;position:relative;transition:transform .15s var(--ease-out),background-color .2s}
+  .play:active{transform:scale(.94)}
+  .play svg{width:1.25rem;height:1.25rem}
+  .play::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--fam);opacity:0;transform:scale(1)}
+  .playing .play::after{animation:ring 1.6s var(--ease-out) infinite}
+  @keyframes ring{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+  .play:focus-visible,.es:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+  .steps{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+  .steps li{display:grid;grid-template-columns:1.9rem 1fr;gap:.6rem;align-items:start}
+  .steps .n{width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--fam);color:var(--fam);
+            display:grid;place-items:center;font:800 .95rem/1 var(--display)}
+  .steps b{display:block}
+
+  .es{align-self:flex-start;font:700 .9rem/1 var(--text);color:var(--ink);background:transparent;
+      border:2px solid var(--ink);border-radius:99px;padding:.55rem .95rem;min-height:2.75rem;cursor:pointer;transition:background-color .2s,color .2s}
+  .es[aria-expanded="true"]{background:var(--ink);color:#fff}
+  .es-text{margin:0;padding:.7rem .9rem;border-radius:12px;background:var(--board);font-size:.95rem}
+  .es-text[hidden]{display:none}
+  .note{margin:0;padding:.7rem .9rem;border-radius:12px;background:color-mix(in srgb,var(--fam) 9%,#fff);font-size:.95rem}
+  .note b{color:var(--fam)}
+
+  /* SVG vocabulary */
+  .o{stroke:var(--quiet);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .body-fill{fill:var(--fill)}
+  .shade{fill:var(--fill-2)}
+  .dk{fill:var(--dark)}
+  .ln{fill:none;stroke:var(--quiet);stroke-width:1.6;stroke-linecap:round}
+  .ground{fill:var(--ink);opacity:.07}
+  .vib{fill:none;stroke:var(--fam);stroke-linecap:round}
+  .vibf{fill:var(--fam)}
+  .ghost{fill:none;stroke:var(--fam);stroke-linecap:round;opacity:0}
+  .glow{opacity:0;transition:opacity .4s var(--ease-out)}
+  .playing .glow{opacity:1}
+  .tag{opacity:0;transform:translateY(4px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+  .playing .tag{opacity:1;transform:none}
+  .tag text{font:700 15px var(--text);fill:var(--fam)}
+  .tag .small{font:400 12px var(--text);fill:var(--ink)}
+
+  @media (prefers-reduced-motion:reduce){
+    .playing .play::after{animation:none}
+    .tag{transform:none}
+  }
+</style>
+<link rel="stylesheet" href="app.css?v=16">
+<meta name="description" content="Learn to classify musical instruments: what vibrates, and how.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="appbar"><div class="appbar-in">
+  <a class="brand" href="#/"><i aria-hidden="true"><b style="background:var(--wind)"></b><b style="background:var(--strings)"></b><b style="background:var(--perc)"></b><b style="background:var(--elec)"></b></i>Instruments Lab</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#/theory" data-v="theory">Theory</a><a href="#/lab" data-v="lab">Lab</a><a href="#/glossary" data-v="glossary">Glossary</a>
+  </nav>
+  <button class="lang" id="lang" aria-pressed="false" title="Ayuda en castellano">ES</button>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f7fb"/><stop offset=".55" stop-color="#e3e9f1"/><stop offset="1" stop-color="#cfd8e4"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfd8e4"/><stop offset=".35" stop-color="#f4f7fb"/><stop offset=".7" stop-color="#e3e9f1"/><stop offset="1" stop-color="#c4cede"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f7"/><stop offset="1" stop-color="#d6dee9"/>
+    </linearGradient>
+    <radialGradient id="cone" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6e0f0"/><stop offset="1" stop-color="#cbbfe0"/>
+    </radialGradient>
+    <path id="vb" d="M30,108 C30,80 44,66 64,66 C80,66 90,70 95,74 L92,79 C100,85 116,85 125,81 L122,76 C130,72 146,70 162,71 C184,73 196,88 196,108 C196,128 184,143 162,145 C146,146 130,144 122,140 L125,135 C116,131 100,131 92,137 L95,142 C90,146 80,150 64,150 C44,150 30,136 30,108 Z"/>
+  </defs>
+</svg>
+<main id="main">
+
+<section class="view" id="view-home" tabindex="-1">
+  <h1>Two questions classify any instrument</h1>
+  <p class="lede">Even one you have never seen before.</p>
+  <p class="es-line">Dos preguntas sirven para clasificar cualquier instrumento, incluso uno que no has visto nunca.</p>
+  <ol class="qs">
+    <li><span class="n">1</span><div><b>What vibrates?</b>This gives you the family: the air, a string, the body or a membrane, or a circuit and a speaker.<p class="es-line">¿Qué vibra? Te da la familia: el aire, una cuerda, el cuerpo o una membrana, o un circuito y un altavoz.</p></div></li>
+    <li><span class="n">2</span><div><b>How do we make it vibrate?</b>This gives you the subfamily: a reed, a bow, a hammer…<p class="es-line">¿Cómo lo ponemos a vibrar? Te da la subfamilia: una caña, un arco, un macillo…</p></div></li>
+  </ol>
+  <div class="entries">
+    <a class="entry" href="#/theory"><h2>Theory</h2><p>Watch what vibrates in each family. Come back any time.</p><p class="es-line">Mira qué vibra en cada familia. Vuelve cuando lo necesites.</p></a>
+    <a class="entry main" href="#/lab"><h2>Lab</h2><p>Classify tricky and surprise instruments. About 20 minutes.</p><p class="es-line">Clasifica instrumentos con trampa y sorpresa. Unos 20 minutos.</p></a>
+    <a class="entry" href="#/glossary"><h2>Glossary</h2><p>Key words in English and Spanish.</p><p class="es-line">Palabras clave en inglés y castellano.</p></a>
+  </div>
+</section>
+
+<section class="view" id="view-theory" tabindex="-1" hidden>
+  <h1>Theory</h1>
+  <p class="lede">Press play on each instrument. Only the part that vibrates moves, in the colour of its family.</p>
+  <p class="es-line">Pulsa play en cada instrumento. Solo se mueve la parte que vibra, con el color de su familia.</p>
+  <div id="theory-body"></div>
+</section>
+
+<section class="view" id="view-lab" tabindex="-1" hidden><div id="lab-body"></div></section>
+
+<section class="view" id="view-glossary" tabindex="-1" hidden>
+  <h1>Glossary</h1>
+  <p class="lede">Key words for this unit.</p><p class="es-line">Palabras clave del tema.</p>
+  <dl class="gloss" id="gloss"></dl>
+  <h2 class="credits-h" id="credits">Sound credits</h2>
+  <p class="es-line">Créditos de los sonidos</p>
+  <p class="credits-intro">The recordings come from Wikimedia Commons and the University of Iowa, and they are free to use. We trimmed them to 8 seconds or less.</p>
+  <p class="es-line">Las grabaciones vienen de Wikimedia Commons y de la Universidad de Iowa, y son de uso libre. Las hemos recortado a 8 segundos como máximo.</p>
+  <ul class="credits" id="credit-list"></ul>
+</section>
+
+</main>
+<script src="lab-engine.js?v=16"></script>
+<script src="instruments-theory.js?v=16"></script>
+<script src="instruments-traps.js?v=16"></script>
+<script src="instruments-surprises.js?v=16"></script>
+<script src="sounds.js?v=16"></script>
+<script src="app.js?v=16"></script>
+</body>
+</html>

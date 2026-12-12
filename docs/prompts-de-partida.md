@@ -29,46 +29,6 @@ Las trampas obligan a usar el criterio y no el material, la forma o los botones.
 
 ## 1. NotebookLM: textos de la app, glosario, feedback y guion del vídeo (versión 2, adaptada a la app ya montada)
 
-Hay dos versiones del prompt. Se usa una de las dos, según las fuentes.
-
-### 1A. Con el libro de texto como fuente
-
-**Fuentes del cuaderno:** el tema de instrumentos del libro de texto de 1.º ESO (PDF o fotos de las páginas).
-
-**Prompt:**
-
-```
-Actúa como profesor de Música de 1.º de ESO en un programa bilingüe (inglés como lengua vehicular, nivel A1-A2 del MCER) y como diseñador de contenidos multimedia.
-
-CONTEXTO: estoy creando "Instruments Lab", una web app para que mi alumnado aprenda a clasificar los instrumentos con un criterio en dos pasos: 1) WHAT VIBRATES? da la familia (el aire → wind; una cuerda → strings; el propio cuerpo o una membrana → percussion; un circuito electrónico que hace vibrar un altavoz → electrophones) y 2) HOW DO WE MAKE IT VIBRATE? da la subfamilia (wind: woodwind con bevelled mouthpiece, single reed o double reed, y brass con los labios; strings: bowed, plucked y struck; percussion: idiophones y membranophones). La mitad de mis 42 alumnos falló esta pregunta en el examen porque memorizan listas en lugar de aplicar el criterio, y se confunden con el material (la flauta y el saxofón son de metal pero son viento madera) o con la forma de tocar (el piano tiene teclas pero es cuerda percutida). La app tiene una parte de teoría con diagramas animados, un laboratorio con instrumentos trampa y sorpresa, y un glosario.
-
-TAREA: redacta estos textos, en este orden y con estos encabezados:
-
-A. INICIO: 2 frases que presenten las dos preguntas "What vibrates?" (da la familia) y "How do we make it vibrate?" (da la subfamilia).
-
-B. FAMILIAS Y SUBFAMILIAS: para cada familia (Wind, Strings, Percussion, Electrophones), 1 frase de qué vibra. Para cada subfamilia (Woodwind: bevelled mouthpiece; Woodwind: single reed; Woodwind: double reed; Brass; Bowed; Plucked; Struck; Idiophones; Membranophones), 1 frase de cómo se pone a vibrar.
-
-C. TARJETAS DE LA TEORÍA: para cada instrumento [recorder, clarinet, oboe, bassoon, trumpet, trombone, violin, cello, guitar, harp, xylophone, triangle, drum, timpani, bass drum (de batería, con pedal), synthesizer, electric piano]:
-   WHAT: qué vibra (máx. 8 palabras)
-   HOW: cómo se pone a vibrar (máx. 12 palabras)
-
-D. LABORATORIO: para cada instrumento trampa [flute, saxophone, electric guitar (cordófono amplificado), piano, cajón, cymbal] y sorpresa [dulzaina, hurdy-gurdy/zanfona, sitar, hammered dulcimer/salterio, kalimba, djembe, theremin]:
-   CLASS: familia y subfamilia correctas
-   WHAT / HOW: como en C
-   ERROR: el error más probable del alumno (p. ej., fijarse en el material)
-   FEEDBACK: 1-2 frases que expliquen POR QUÉ se equivoca y lo devuelvan al criterio (p. ej., "You thought of the material (metal), but look at what vibrates: a single reed…")
-   FACT: solo para las sorpresas, 1 dato cultural breve (origen, uso)
-
-E. GLOSARIO: 20-25 términos clave en inglés con su traducción al castellano (vibrate, woodwind, brass, bevelled mouthpiece, reed, single reed, double reed, mouthpiece, bow, rub, pluck, strike, hammer, idiophone, membrane, membranophone, electrophone, loudspeaker, amplifier…).
-
-F. GUION DEL VÍDEO: unos 2 minutos. Introducción y 4 capítulos (wind, strings, percussion, electrophones) de 25-30 segundos, cada uno con sus subfamilias, y un cierre con la pregunta "What vibrates here?" sobre un instrumento.
-
-FORMATO: inglés A1-A2 (frases cortas, presente simple, vocabulario frecuente). Debajo de cada texto en inglés, su versión en castellano en una línea aparte que empiece por "ES:". Respeta los encabezados y las etiquetas (WHAT, HOW, CLASS, ERROR, FEEDBACK, FACT) para poder pasar los textos a la app sin reescribirlos.
-
-RESTRICCIONES: usa SOLO las fuentes de este cuaderno. Mantén la clasificación del libro. Si un dato no aparece en las fuentes, escribe [NO EN FUENTES] en lugar de inventarlo (ocurrirá con varios instrumentos sorpresa). Cita la página o la fuente de cada definición. Textos breves: se leen en el móvil.
-```
-
-### 1B. Sin el libro: NotebookLM busca las fuentes
 
 Esta versión tiene dos pasos, porque el chat de NotebookLM no busca en internet: las fuentes se añaden antes con la función **Descubrir fuentes** (o **Deep Research**).
 
@@ -78,7 +38,7 @@ Esta versión tiene dos pasos, porque el chat de NotebookLM no busca en internet
 Classification of musical instruments for secondary school students: what vibrates in each instrument family (wind/aerophones, strings/chordophones, percussion: idiophones and membranophones, electrophones) and how the vibration is produced (bevelled mouthpiece/edge, single reed, double reed, lips/brass; bowed, plucked and struck strings). Include reliable sources from music museums, universities, encyclopedias and educational institutions, and information about these instruments: flute, saxophone, electric guitar, piano, cajón, cymbal, dulzaina, hurdy-gurdy, sitar, hammered dulcimer, kalimba, djembe and theremin.
 ```
 
-**Antes de seguir, revisa las fuentes encontradas:** quédate con museos (p. ej., museos de instrumentos musicales), universidades, enciclopedias y webs educativas; quita blogs comerciales, tiendas y foros. Si falta alguna sorpresa (sobre todo la dulzaina o la zanfona), busca una fuente específica y añádela.
+**Antes de seguir, reviso las fuentes encontradas:** me quedo con museos (p. ej., museos de instrumentos musicales), universidades, enciclopedias y webs educativas; evitando blogs comerciales, tiendas y foros. Si falta algun instrumento (sobre todo la dulzaina o la zanfona), busca una fuente específica y añádelo.
 
 **Paso 2 · Prompt en el chat del cuaderno:**
 
@@ -100,7 +60,7 @@ FORMATO: inglés A1-A2, frases cortas. Debajo de cada texto, una línea "ES:" co
 RESTRICCIONES: usa solo las fuentes del cuaderno y cítalas. Si no encuentras un dato, escribe [NO EN FUENTES]. Si las fuentes se contradicen, escribe [FUENTES EN DESACUERDO].
 ```
 
-**Para revisar:** con fuentes de internet hay más riesgo de errores y de términos que no coinciden con los del libro. Hay que comprobar sobre todo los avisos [CLASIFICACIÓN DISTINTA EN LA FUENTE] y los datos culturales de las sorpresas.
+**Para revisar:** con fuentes de internet hay más riesgo de errores y de términos que no coinciden con los del libro. Hay que comprobar sobre todo los avisos [CLASIFICACIÓN DISTINTA EN LA FUENTE] y los datos culturales.
 
 ---
 

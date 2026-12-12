@@ -358,4 +358,11 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
 - **Decisiones abiertas:**
   - cómo se entregan los prompts: subirlos al repositorio o pegarlos en el formulario;
   - si se hace el vídeo.
+- **Decisión del profesor sobre los prompts:** «Sí, súbelos».
+  - Antes de subirlos se comprobó que no contienen datos personales ni rutas del ordenador.
+  - La bitácora y los prompts están en la carpeta `docs/` del repositorio público y se enlazan en el apartado 03:
+    - https://github.com/VentuDrums/instruments-lab/blob/main/docs/prompts-de-partida.md
+    - https://github.com/VentuDrums/instruments-lab/blob/main/docs/bitacora-del-proceso.md
+  - Comprobado que se abren sin iniciar sesión.
+  - Si la bitácora cambia, hay que volver a copiarla al repositorio antes de entregar.
 - **Instalación de impeccable** (pbakaus/impeccable, Apache-2.0): se revisa el contenido antes de instalar. No se ejecuta su lanzador, que descarga un binario, y se usa la lectura directa de sus guías.

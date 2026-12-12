@@ -9,3 +9,8 @@ Web app for 1st year ESO (bilingual English/Spanish) to classify musical instrum
 Made with generative AI (NotebookLM, Claude Code) and reviewed by the teacher, as part of a master's assignment on designing educational content with AI.
 
 Sound recordings come from Wikimedia Commons and the University of Iowa Electronic Music Studios. Full credits and licences are in the app (Glossary → Sound credits).
+
+## Process documentation (in Spanish)
+
+- [Prompts de partida](docs/prompts-de-partida.md): the starting prompts for each AI tool (role, context, task, format, constraints).
+- [Bitácora del proceso](docs/bitacora-del-proceso.md): step-by-step log with the literal prompts, the AI output, the errors found and every human decision.

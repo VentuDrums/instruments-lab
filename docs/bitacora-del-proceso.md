@@ -360,7 +360,7 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - Voz clonada del profesor («Mi voz 1»), en inglés, a velocidad 0,9 para alumnado A1-A2.
   - Cinco tramos, uno por bloque del guion, de 89 s en total.
   - **Cambio en el guion:** en la introducción, «how does it vibrate?» pasa a «how do we make it vibrate?», la misma pregunta que usa la app.
-  - **Verificación:** las cinco narraciones se transcribieron en local con Whisper, que confirmó que dicen el guion completo. La transcripción da además el segundo exacto en que se nombra cada instrumento.
+  - **Verificación:** las cinco narraciones se pasaron a texto en local con Whisper, que confirmó que dicen el guion completo. Ese texto da además el segundo exacto en que se nombra cada instrumento.
 - **Montaje (HyperFrames, programado por Claude Code):**
   - **Mismos diagramas que la app:** se reutilizan sus dibujos y animadores. El vídeo es la teoría de la app en movimiento, no un material nuevo con otro estilo.
   - **Cambios técnicos:**

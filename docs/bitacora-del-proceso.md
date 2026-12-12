@@ -352,4 +352,29 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - https://github.com/VentuDrums/instruments-lab/blob/main/docs/prompts-de-partida.md
   - https://github.com/VentuDrums/instruments-lab/blob/main/docs/bitacora-del-proceso.md
   - Se abren sin iniciar sesión.
+## Paso 14 · Vídeo «What vibrates?» (12/12/2026)
+
+- **Decisión del profesor:** «Vamos a hacer el video». Arranca Voice Studio y pide hacerlo con HyperFrames.
+  - También conecta Blender. Claude desaconseja usarlo como base, porque habría que modelar en 3D los 17 instrumentos con la entrega al día siguiente, y el vídeo es más coherente con la app si usa sus mismos diagramas. El profesor elige HyperFrames.
+- **Narración (Voice Studio):**
+  - Voz clonada del profesor («Mi voz 1»), en inglés, a velocidad 0,9 para alumnado A1-A2.
+  - Cinco tramos, uno por bloque del guion, de 89 s en total.
+  - **Cambio en el guion:** en la introducción, «how does it vibrate?» pasa a «how do we make it vibrate?», la misma pregunta que usa la app.
+  - **Verificación:** las cinco narraciones se transcribieron en local con Whisper, que confirmó que dicen el guion completo. La transcripción da además el segundo exacto en que se nombra cada instrumento.
+- **Montaje (HyperFrames, programado por Claude Code):**
+  - **Mismos diagramas que la app:** se reutilizan sus dibujos y animadores. El vídeo es la teoría de la app en movimiento, no un material nuevo con otro estilo.
+  - **Cambios técnicos:**
+    - el vídeo se renderiza fotograma a fotograma, así que el movimiento depende solo del tiempo; se quitó el bucle de reproducción de la app y se rehízo el giro de la zanfona;
+    - las vibraciones van al 60 % de velocidad, para que las cañas y las membranas no parpadeen a 30 fotogramas por segundo.
+  - **Estructura:** introducción con las dos preguntas y las cuatro familias, y un capítulo por familia. Cierra con la pregunta «What vibrates here?».
+  - **Principios de Mayer:**
+    - *contigüidad temporal:* cada instrumento aparece y empieza a vibrar justo cuando la voz lo nombra;
+    - *señalización:* solo se mueve, en el color de la familia, la parte que vibra;
+    - *redundancia:* en pantalla solo hay rótulos breves (familia, subfamilia, nombre), no la narración completa; los subtítulos van en un archivo aparte (.vtt);
+    - *coherencia:* sin música de fondo. Bajo la voz suena, a volumen bajo, la grabación real del primer instrumento de cada grupo.
+  - **Detalle didáctico:** en la cuerda percutida, el salterio se apaga y aparece «Keys don't vibrate. Strings do.» mientras la voz recuerda que en el piano vibran las cuerdas, no las teclas.
+- **Revisión de fotogramas:**
+  - En la primera revisión, la tercera tarjeta de los grupos de tres (el sitar y el theremín) se salía por abajo, y el aviso del piano quedaba cortado. Se ajustó el tamaño de las tarjetas.
+  - La comprobación de HyperFrames termina sin errores. Los avisos que quedan se aceptan: el contraste del ámbar de la familia cuerda, que es el de la app, y las etiquetas pequeñas dentro de los diagramas.
+- **Resultado:** `Video What vibrates/what-vibrates.mp4`, de 1 min 39 s, en 1920 × 1080 a 30 fps, con los subtítulos en inglés en `what-vibrates.en.vtt`. Queda pendiente de que el profesor lo vea y lo escuche.
 - **Instalación de impeccable** (pbakaus/impeccable, Apache-2.0): se revisa el contenido antes de instalar. No se ejecuta su lanzador, que descarga un binario, y se usa la lectura directa de sus guías.

@@ -2,6 +2,7 @@
 
 Web app for 1st year ESO (bilingual English/Spanish) to classify musical instruments with two questions: **What vibrates?** (family) and **How do we make it vibrate?** (subfamily).
 
+- **Video:** «What vibrates?» (1 min 39 s), narrated with the teacher's AI-cloned voice, with English subtitles.
 - **Theory:** 17 animated diagrams where only the vibrating part moves.
 - **Lab:** 13 tricky and surprise instruments with two-step prediction and feedback.
 - **Glossary:** key words in English and Spanish, plus sound credits.

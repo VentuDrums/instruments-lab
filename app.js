@@ -192,17 +192,18 @@ function results() {
 }
 
 /* ---------- router ---------- */
-const VIEWS = { "": "home", theory: "theory", lab: "lab", glossary: "glossary" };
+const VIEWS = { "": "home", video: "video", theory: "theory", lab: "lab", glossary: "glossary" };
 function route() {
   InstrumentsLab.stopSound();
   const key = (location.hash.replace(/^#\/?/, "") || "");
   const v = VIEWS[key] || "home";
   document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "view-" + v);
   document.querySelectorAll(".nav a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (v !== "video") $("#video-main").pause();
   if (v === "theory") buildTheory();
   if (v === "lab" && !L.results.length && !L.mounted) labIntro();
   if (v !== "lab") { /* keep lab progress, but stop its animation */ if (L.mounted) L.mounted.items.forEach(it => { if (it.on) it.el.querySelector(".play").click(); }); }
-  document.title = { home: "Instruments Lab", theory: "Theory · Instruments Lab", lab: "Lab · Instruments Lab", glossary: "Glossary · Instruments Lab" }[v];
+  document.title = { home: "Instruments Lab", video: "Video · Instruments Lab", theory: "Theory · Instruments Lab", lab: "Lab · Instruments Lab", glossary: "Glossary · Instruments Lab" }[v];
   $("#view-" + v).focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
 }

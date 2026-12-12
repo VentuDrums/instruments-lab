@@ -99,7 +99,7 @@
     .tag{transform:none}
   }
 </style>
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=17">
 <meta name="description" content="Learn to classify musical instruments: what vibrates, and how.">
 </head>
 <body>
@@ -107,7 +107,7 @@
 <header class="appbar"><div class="appbar-in">
   <a class="brand" href="#/"><i aria-hidden="true"><b style="background:var(--wind)"></b><b style="background:var(--strings)"></b><b style="background:var(--perc)"></b><b style="background:var(--elec)"></b></i>Instruments Lab</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#/theory" data-v="theory">Theory</a><a href="#/lab" data-v="lab">Lab</a><a href="#/glossary" data-v="glossary">Glossary</a>
+    <a href="#/video" data-v="video">Video</a><a href="#/theory" data-v="theory">Theory</a><a href="#/lab" data-v="lab">Lab</a><a href="#/glossary" data-v="glossary">Glossary</a>
   </nav>
   <button class="lang" id="lang" aria-pressed="false" title="Ayuda en castellano">ES</button>
 </div></header>
@@ -139,9 +139,28 @@
     <li><span class="n">2</span><div><b>How do we make it vibrate?</b>This gives you the subfamily: a reed, a bow, a hammer…<p class="es-line">¿Cómo lo ponemos a vibrar? Te da la subfamilia: una caña, un arco, un macillo…</p></div></li>
   </ol>
   <div class="entries">
+    <a class="entry" href="#/video"><h2>Video</h2><p>Start here: what vibrates in each family, in under two minutes.</p><p class="es-line">Empieza aquí: qué vibra en cada familia, en menos de dos minutos.</p></a>
     <a class="entry" href="#/theory"><h2>Theory</h2><p>Watch what vibrates in each family. Come back any time.</p><p class="es-line">Mira qué vibra en cada familia. Vuelve cuando lo necesites.</p></a>
     <a class="entry main" href="#/lab"><h2>Lab</h2><p>Classify tricky and surprise instruments. About 20 minutes.</p><p class="es-line">Clasifica instrumentos con trampa y sorpresa. Unos 20 minutos.</p></a>
     <a class="entry" href="#/glossary"><h2>Glossary</h2><p>Key words in English and Spanish.</p><p class="es-line">Palabras clave en inglés y castellano.</p></a>
+  </div>
+</section>
+
+<section class="view" id="view-video" tabindex="-1" hidden>
+  <h1>What vibrates?</h1>
+  <p class="lede">Watch the two questions and the four families. Then try the Lab.</p>
+  <p class="es-line">Mira las dos preguntas y las cuatro familias. Después, prueba el laboratorio.</p>
+  <figure class="vid">
+    <video id="video-main" controls preload="metadata" playsinline poster="video/poster.jpg?v=17">
+      <source src="video/what-vibrates.mp4?v=17" type="video/mp4">
+      <track kind="captions" src="video/what-vibrates.en.vtt?v=17" srclang="en" label="English">
+    </video>
+    <figcaption>Subtitles in English: press <b>CC</b> in the player. Narration: your teacher's voice, cloned with AI (Voice Studio). Animations: the same diagrams as the Theory.</figcaption>
+    <p class="es-line">Subtítulos en inglés: pulsa <b>CC</b> en el reproductor. Narración: la voz de tu profesor, clonada con IA (Voice Studio). Animaciones: los mismos diagramas de la teoría.</p>
+  </figure>
+  <div class="entries">
+    <a class="entry" href="#/theory"><h2>Theory</h2><p>Play each instrument at your own pace.</p><p class="es-line">Reproduce cada instrumento a tu ritmo.</p></a>
+    <a class="entry main" href="#/lab"><h2>Lab</h2><p>Now classify tricky and surprise instruments.</p><p class="es-line">Ahora clasifica instrumentos con trampa y sorpresa.</p></a>
   </div>
 </section>
 
@@ -166,11 +185,11 @@
 </section>
 
 </main>
-<script src="lab-engine.js?v=16"></script>
-<script src="instruments-theory.js?v=16"></script>
-<script src="instruments-traps.js?v=16"></script>
-<script src="instruments-surprises.js?v=16"></script>
-<script src="sounds.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="lab-engine.js?v=17"></script>
+<script src="instruments-theory.js?v=17"></script>
+<script src="instruments-traps.js?v=17"></script>
+<script src="instruments-surprises.js?v=17"></script>
+<script src="sounds.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

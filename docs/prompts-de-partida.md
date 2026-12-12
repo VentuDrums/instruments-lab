@@ -64,23 +64,7 @@ RESTRICCIONES: usa solo las fuentes del cuaderno y cítalas. Si no encuentras un
 
 ---
 
-## 2. Gemini: ilustraciones de base (opcional, según cómo queden los diagramas)
-
-**Prompt** (uno por instrumento; cambia [INSTRUMENTO] y [PARTE QUE VIBRA]):
-
-```
-Crea una ilustración de un/una [INSTRUMENTO] para una app educativa de Música para alumnado de 12 años.
-
-Estilo: ilustración vectorial plana, limpia y amable; trazo uniforme; paleta reducida (azul petróleo, mostaza, coral y gris claro); fondo blanco liso; el instrumento centrado, ocupando el 70 % de la imagen.
-
-Requisitos: proporciones y elementos REALES del instrumento (número de cuerdas, llaves, parches, etc.); sin personas, sin texto, sin marcas de agua; formato cuadrado 1:1. La parte que vibra debe verse con claridad: [PARTE QUE VIBRA].
-```
-
-**Para revisar:** las imágenes generadas suelen fallar en el número de cuerdas, la posición de las llaves o la forma de la boquilla. Hay que comprobarlas con el libro.
-
----
-
-## 3. Claude Code: diagramas animados y web app
+## 2. Claude Code: diagramas animados y web app
 
 **Prompt:**
 
@@ -103,7 +87,7 @@ RESTRICCIONES: sin inicio de sesión ni datos personales del alumnado; los texto
 
 ---
 
-## 4. HyperFrames: vídeo «What vibrates?»
+## 3. HyperFrames: vídeo «What vibrates?»
 
 **Prompt:**
 
@@ -116,7 +100,7 @@ Exporta el vídeo completo y cada capítulo por separado (clips para la teoría)
 
 ---
 
-## 5. Voice Studio: narración con la voz clonada del profesor
+## 4. Voice Studio: narración con la voz clonada del profesor
 
 **Entrada:** el guion revisado de NotebookLM (apartado 5), un archivo por bloque.
 

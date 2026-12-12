@@ -348,21 +348,8 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - Las fuentes tipográficas cargan.
   - Sin errores de consola.
 - **Para futuros cambios:** se edita en `Instruments Lab/`, se copia a `Instruments Lab (web)/` y se hace *push*. Cada actualización tarda un minuto en publicarse.
-## Paso 14 · Borrador del formulario (12/12/2026)
-
-- **Decisión del profesor:** «Sí, empieza» (apartados 01, 02, 03 y 05).
-- **Resultado:** `CP2 - Formulario (borrador).md`, redactado por Claude a partir de esta bitácora y de `CP2 - Trabajo completo.md`.
-  - Queda pendiente de la revisión del profesor.
-  - El nombre se deja en blanco para no inventar datos.
-  - El apartado 04 se reserva para redactarlo en diálogo, con preguntas.
-- **Decisiones abiertas:**
-  - cómo se entregan los prompts: subirlos al repositorio o pegarlos en el formulario;
-  - si se hace el vídeo.
-- **Decisión del profesor sobre los prompts:** «Sí, súbelos».
-  - Antes de subirlos se comprobó que no contienen datos personales ni rutas del ordenador.
-  - La bitácora y los prompts están en la carpeta `docs/` del repositorio público y se enlazan en el apartado 03:
-    - https://github.com/VentuDrums/instruments-lab/blob/main/docs/prompts-de-partida.md
-    - https://github.com/VentuDrums/instruments-lab/blob/main/docs/bitacora-del-proceso.md
-  - Comprobado que se abren sin iniciar sesión.
-  - Si la bitácora cambia, hay que volver a copiarla al repositorio antes de entregar.
+- **Documentación pública:** a petición del profesor («Sí, súbelos») se suben los prompts de partida y esta bitácora a la carpeta `docs/` del repositorio, comprobando antes que no contienen datos personales ni rutas del ordenador.
+  - https://github.com/VentuDrums/instruments-lab/blob/main/docs/prompts-de-partida.md
+  - https://github.com/VentuDrums/instruments-lab/blob/main/docs/bitacora-del-proceso.md
+  - Se abren sin iniciar sesión.
 - **Instalación de impeccable** (pbakaus/impeccable, Apache-2.0): se revisa el contenido antes de instalar. No se ejecuta su lanzador, que descarga un binario, y se usa la lectura directa de sus guías.

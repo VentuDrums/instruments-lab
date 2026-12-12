@@ -69,7 +69,7 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - **Mensaje:** «This vibrates: ___» pasa a ser «In this case, ___ vibrates», que se lee como una frase completa y presenta el ejemplo como un caso del criterio.
 ## Paso 5 · Pulido con la skill impeccable: animate y polish (09/12/2026)
 
-- **Petición del profesor:** que los diagramas se vean más bonitos y los movimientos sean más fluidos. La v2 se conserva en `prototipo-diagramas-v2.html`.
+- **Petición del profesor:** que los diagramas se vean más parecidos al instrumento real y los movimientos sean más fluidos. La v2 se conserva en `prototipo-diagramas-v2.html`.
 - **Guías aplicadas:**
   - *animate:* la animación debe explicar el estado; un único momento protagonista; respetar el movimiento reducido; pausar las animaciones fuera de pantalla.
   - *craft-floor:* entre sus prohibiciones está la barra de color en un solo lado de una caja redondeada, así que el borde superior de color pasa a un borde completo teñido.
@@ -124,7 +124,6 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - **Motivo:** el alumnado lo conoce de la batería; es más cercano que el bombo de orquesta.
 ## Paso 7 · Instrumentos trampa del laboratorio (09/12/2026)
 
-- **Decisión del profesor:** «Pasa a las trampas».
 - **Instrumentos (6):** flute, saxophone, electric guitar, piano, cajón y cymbal. Página: `laboratorio-trampas.html`, con dibujos en `instruments-traps.js` y el mismo motor.
 - **Diseño ligado al error que provoca cada trampa:**
   - **Flauta travesera:** el chorro de aire entra por el agujero de la embocadura y choca contra su borde, el bisel. Así se ve que funciona igual que la flauta dulce, aunque sea de metal.
@@ -153,7 +152,6 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
     - *Contigüidad espacial:* las etiquetas «key», «hammer» y «string» van junto a cada pieza.
 ## Paso 8 · Instrumentos sorpresa del laboratorio (09/12/2026)
 
-- **Decisión del profesor:** «Pasa a las sorpresas».
 - **Instrumentos (7):** dulzaina, hurdy-gurdy (zanfona), sitar, hammered dulcimer (salterio), kalimba, djembe y theremin.
   - Página: `laboratorio-sorpresas.html`, con dibujos en `instruments-surprises.js`.
   - Son instrumentos que no salen en la teoría, para comprobar que el alumnado aplica el criterio y no recuerda una lista.
@@ -175,7 +173,6 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
 - **Verificación:** revisados los siete en ancho de móvil, sin errores de consola.
 ## Paso 9 · Montaje de la web app (11/12/2026)
 
-- **Decisión del profesor:** «Monta la web app».
 - **Estructura** (`index.html` + `app.js` + `app.css`): una sola página que se abre desde un enlace de Classroom, en móvil, tablet u ordenador. Tiene cuatro vistas:
   - **Inicio:** las dos preguntas del criterio (*What vibrates?* da la familia; *How do we make it vibrate?* da la subfamilia) y la entrada a cada parte.
   - **Theory:**
@@ -246,7 +243,7 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
 - **Copia de seguridad** de la versión anterior en `_backup-pre-nlm/`.
 ## Paso 12 · Sonidos reales (12/12/2026)
 
-- **Petición del profesor:** «Pasa a los sonidos reales».
+- **Petición del profesor:** «Pasa a los sonidos reales. Busca en Wikimedia Commons o en Freesound para obtener audios reales y de uso libre».
 - **Fuente:** Wikimedia Commons. Se descartó Freesound porque pide cuenta para descargar y su API necesita una clave. Claude buscó con la API de Commons varias grabaciones por instrumento y eligió una para cada uno de los 30.
 - **Criterios de elección:**
   - el instrumento suena solo, sin acompañamiento;
@@ -332,7 +329,7 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - Rutas `?v=16`.
 ## Paso 13 · Publicación de la app (12/12/2026)
 
-- **Decisión del profesor:** «Sí, publícala». El formulario pide enlaces que se abran sin iniciar sesión.
+- **Decisión del profesor:** «Publica la web app. Asegúrate de que el enlace se abra sin iniciar sesión».
 - **Servicio:** GitHub Pages, en un repositorio público de la cuenta del profesor. Se propuso Cloudflare Pages, pero habría obligado a instalar e iniciar sesión en Wrangler, mientras que GitHub ya tenía la sesión iniciada en el ordenador.
 - **Carpeta limpia:** `Instruments Lab (web)/` contiene solo la app:
   - `index.html`, los scripts, el CSS y los 30 sonidos, en total 2,8 MB;
@@ -354,7 +351,7 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - Se abren sin iniciar sesión.
 ## Paso 14 · Vídeo «What vibrates?» (12/12/2026)
 
-- **Decisión del profesor:** «Vamos a hacer el video». Arranca Voice Studio y pide hacerlo con HyperFrames.
+- **Decisión del profesor:** «Vamos a hacer el video. Recuerda utilizar Voice Studio con mi voz clonada». Arranca Voice Studio y pide hacerlo con HyperFrames.
   - También conecta Blender. Claude desaconseja usarlo como base, porque habría que modelar en 3D los 17 instrumentos con la entrega al día siguiente, y el vídeo es más coherente con la app si usa sus mismos diagramas. El profesor elige HyperFrames.
 - **Narración (Voice Studio):**
   - Voz clonada del profesor («Mi voz 1»), en inglés, a velocidad 0,9 para alumnado A1-A2.

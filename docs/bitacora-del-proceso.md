@@ -377,4 +377,11 @@ Cada paso queda registrado con la herramienta, el prompt literal, el resultado y
   - En la primera revisión, la tercera tarjeta de los grupos de tres (el sitar y el theremín) se salía por abajo, y el aviso del piano quedaba cortado. Se ajustó el tamaño de las tarjetas.
   - La comprobación de HyperFrames termina sin errores. Los avisos que quedan se aceptan: el contraste del ámbar de la familia cuerda, que es el de la app, y las etiquetas pequeñas dentro de los diagramas.
 - **Resultado:** `Video What vibrates/what-vibrates.mp4`, de 1 min 39 s, en 1920 × 1080 a 30 fps, con los subtítulos en inglés en `what-vibrates.en.vtt`. Queda pendiente de que el profesor lo vea y lo escuche.
+- **Decisión del profesor:** «Súbelo a GitHub y haz que la app tenga un apartado para este vídeo».
+  - **Nueva sección «Video»** en la app, la primera de la barra de navegación y de la portada, con el texto «Start here». La idea es ver el vídeo primero, como preentrenamiento antes de la teoría y el laboratorio (principio de Mayer).
+  - **Reproductor:** el del navegador, con los subtítulos en inglés desactivados de inicio, para no duplicar en pantalla lo que dice la voz. Se activan con el botón CC.
+  - **Aviso de uso de IA:** bajo el vídeo se indica que la narración es la voz del profesor clonada con IA (Voice Studio), con su traducción en la línea en castellano.
+  - **Comportamiento:** el vídeo se pausa al cambiar de sección. Debajo hay accesos a la teoría y al laboratorio.
+  - **Comprobado en local y en la web publicada:** carga el vídeo de 1:39 con sus 32 subtítulos, en móvil y escritorio, sin errores de consola.
+  - **Enlace directo:** https://ventudrums.github.io/instruments-lab/#/video
 - **Instalación de impeccable** (pbakaus/impeccable, Apache-2.0): se revisa el contenido antes de instalar. No se ejecuta su lanzador, que descarga un binario, y se usa la lectura directa de sus guías.
